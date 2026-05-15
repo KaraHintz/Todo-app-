@@ -1,0 +1,57 @@
+# .gitlab-ci.yml
+image: node:18
+
+stages:
+  - install
+  - build
+  - test
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+# Install dependencies
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 day
+
+# Build your React app
+build:
+  stage: build
+  dependencies:
+    - install_dependencies
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 30 days
+  only:
+    - main
+    - develop
+
+# Optional: Run tests (if you have tests)
+test:
+  stage: test
+  dependencies:
+    - install_dependencies
+  script:
+    - npm run test  # if you have tests configured
+  allow_failure: true
+
+# Optional: Deploy to production
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to production..."
+    # Add your deployment script here
+  environment:
+    name: production
+  only:
+    - main
