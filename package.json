@@ -9,13 +9,14 @@
     "test": "vitest"
   },
   "dependencies": {
-    "react": "^18.x",
-    "react-dom": "^18.x",
+    "@coreui/coreui": "^5.x",
     "bootstrap": "^5.x",
-    "@coreui/coreui": "^5.x"
+    "react": "^18.x",
+    "react-dom": "^18.x"
   },
   "devDependencies": {
-    "vite": "^latest",
-    "@vitejs/plugin-react": "^latest"
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "vitest": "^4.1.6"
   }
 }
